@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Menjelajahi Tata Surya - IPAS Kelas VI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Latar Belakang Bintang Animasi -->
+  <div class="starfield" id="starfield"></div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+  <section id="landing-page" class="landing-screen">
+    <div class="solar-hero-anim" aria-hidden="true">
+      <div class="hero-sun"></div>
+      <div class="hero-orbit orbit-1"><span class="hero-planet p-merc"></span></div>
+      <div class="hero-orbit orbit-2"><span class="hero-planet p-earth"></span></div>
+      <div class="hero-orbit orbit-3"><span class="hero-planet p-saturn"></span></div>
+    </div>
+
+    <div class="landing-card">
+      <span class="badge-kurikulum">IPAS Kelas VI • Fase C Kurikulum Merdeka</span>
+      <h1 class="main-title">🚀 PETUALANGAN MENJELAJAHI TATA SURYA</h1>
+      <p class="subtitle">Siap menjadi astronot cilik dan mengungkap rahasia delapan planet yang mengelilingi Matahari?</p>
+
+      <form id="start-form" class="login-form">
+        <div class="input-group">
+          <label for="input-nama">🧑‍🚀 Nama Lengkap Astronot (Siswa)</label>
+          <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso" required autocomplete="off" />
+        </div>
+        <div class="input-group">
+          <label for="input-kelas">🏫 Kelas</label>
+          <input type="text" id="input-kelas" placeholder="Contoh: VI-A" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary btn-pulse">
+          <span>MULAI PETUALANGAN</span> 🛸
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== APLIKASI UTAMA ==================== -->
+  <div id="main-app" class="app-container hidden">
+    <!-- Header & Identitas Siswa -->
+    <header class="top-bar">
+      <div class="brand-box">
+        <span class="brand-icon">🪐</span>
+        <div>
+          <h2 class="brand-title">Petualangan Tata Surya</h2>
+          <p class="brand-sub">IPAS Kelas VI SD</p>
+        </div>
+      </div>
+      <div class="student-pill">
+        <span>🧑‍🚀 <strong id="display-nama">Siswa</strong> (<span id="display-kelas">VI</span>)</span>
+        <button id="btn-ganti-profil" class="btn-mini" title="Ubah Nama/Kelas">✏️</button>
+      </div>
+    </header>
+
+    <!-- Menu Navigasi Utama -->
+    <nav class="main-nav" aria-label="Menu Utama">
+      <button class="nav-btn active" data-target="sec-petunjuk">🧭 Petunjuk</button>
+      <button class="nav-btn" data-target="sec-materi">📚 Materi</button>
+      <button class="nav-btn" data-target="sec-eksplorasi">🔭 Eksplorasi</button>
+      <button class="nav-btn" data-target="sec-permainan">🎮 Permainan</button>
+      <button class="nav-btn" data-target="sec-kuis">📝 Kuis</button>
+      <button class="nav-btn" data-target="sec-evaluasi">🏆 Evaluasi</button>
+      <button class="nav-btn" data-target="sec-refleksi">💭 Refleksi</button>
+    </nav>
+
+    <!-- Area Konten Dinamis -->
+    <main class="content-wrapper">
+
+      <!-- ==================== 2. MENU PETUNJUK ==================== -->
+      <section id="sec-petunjuk" class="tab-section active">
+        <div class="section-header">
+          <h2>🧭 Panduan Misi Astronot</h2>
+          <p>Pelajari cara menggunakan media pembelajaran ini sebelum menjelajah lebih jauh!</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-icon">1️⃣</div>
+            <h3>Alur Belajar</h3>
+            <p>Mulailah dari menu <strong>Materi</strong> untuk memahami konsep, lalu uji pemahaman di <strong>Eksplorasi</strong> dan <strong>Permainan</strong> sebelum mengerjakan <strong>Kuis</strong>.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-icon">2️⃣</div>
+            <h3>Mengerjakan Aktivitas</h3>
+            <p>Setiap permainan dan soal kuis memberikan koreksi serta skor otomatis secara langsung. Kamu bisa mengulang permainan kapan saja untuk melatih ingatan.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-icon">3️⃣</div>
+            <h3>Kirim Nilai & Refleksi</h3>
+            <p>Setelah menyelesaikan <strong>Kuis</strong> dan mengisi <strong>Refleksi</strong>, buka menu <strong>Evaluasi</strong> untuk melihat predikatmu dan mengirim laporan otomatis ke guru.</p>
+          </div>
+        </div>
+
+        <div class="icon-legend-box">
+          <h3>🗺️ Arti Tombol Navigasi</h3>
+          <div class="legend-list">
+            <div class="legend-item"><span>🧭 Petunjuk</span> : Panduan penggunaan aplikasi</div>
+            <div class="legend-item"><span>📚 Materi</span> : 7 topik lengkap tata surya &amp; bacaan tambahan</div>
+            <div class="legend-item"><span>🔭 Eksplorasi</span> : Simulasi interaktif orbit 8 planet</div>
+            <div class="legend-item"><span>🎮 Permainan</span> : 3 tantangan seru (Urutkan, Tebak, Benar/Salah)</div>
+            <div class="legend-item"><span>📝 Kuis</span> : 10 soal pilihan ganda dengan pembahasan</div>
+            <div class="legend-item"><span>🏆 Evaluasi</span> : Rekap nilai, motivasi &amp; kirim ke Spreadsheet</div>
+            <div class="legend-item"><span>💭 Refleksi</span> : Catatan pengalaman belajarmu hari ini</div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn-primary go-tab" data-target="sec-materi">Lanjut ke Menu Materi 📚 ➔</button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. MENU MATERI ==================== -->
+      <section id="sec-materi" class="tab-section">
+        <div class="section-header">
+          <h2>📚 Pusat Pengetahuan Tata Surya</h2>
+          <p>Pilih topik di bawah ini untuk mempelajari susunan dan keajaiban tata surya kita.</p>
+          <a id="btn-baca-docs" href="#" target="_blank" rel="noopener noreferrer" class="btn-docs">
+            📄 Baca Materi Lengkap (Google Docs)
+          </a>
+        </div>
+
+        <!-- Tab Sub-Materi -->
+        <div class="materi-pills" id="materi-tabs">
+          <button class="pill-btn active" data-topic="0">1. Pengertian Tata Surya</button>
+          <button class="pill-btn" data-topic="1">2. Matahari Pusat Tata Surya</button>
+          <button class="pill-btn" data-topic="2">3. Delapan Planet &amp; Urutan</button>
+          <button class="pill-btn" data-topic="3">4. Karakteristik Planet</button>
+          <button class="pill-btn" data-topic="4">5. Planet Dalam &amp; Luar</button>
+          <button class="pill-btn" data-topic="5">6. Rotasi &amp; Revolusi</button>
+          <button class="pill-btn" data-topic="6">7. Benda Langit Lainnya</button>
+        </div>
+
+        <!-- Wadah Konten Materi Dinamis -->
+        <div id="materi-display" class="materi-card-box"></div>
+
+        <div class="action-footer">
+          <button class="btn-primary go-tab" data-target="sec-eksplorasi">Coba Simulasi Eksplorasi 🔭 ➔</button>
+        </div>
+      </section>
+
+      <!-- ==================== 4. MENU EKSPLORASI PLANET ==================== -->
+      <section id="sec-eksplorasi" class="tab-section">
+        <div class="section-header">
+          <h2>🔭 Simulasi Eksplorasi Tata Surya</h2>
+          <p>Klik planet pada lintasan orbit atau gunakan tombol navigasi untuk mengamati detailnya!</p>
+        </div>
+
+        <div class="exploration-layout">
+          <!-- Kanvas Orbit Interaktif -->
+          <div class="orbit-stage" id="orbit-stage">
+            <div class="sun-center" id="sun-node" title="Matahari - Pusat Tata Surya">☀️</div>
+            <!-- Orbit & Planet dirender lewat JS -->
+          </div>
+
+          <!-- Panel Detail Planet -->
+          <div class="planet-detail-card" id="planet-detail-card">
+            <div class="planet-visual-header">
+              <div id="detail-planet-orb" class="detail-orb"></div>
+              <div>
+                <span id="detail-order" class="order-badge">Urutan ke-1</span>
+                <h3 id="detail-name">Merkurius</h3>
+                <span id="detail-group" class="group-tag">Planet Dalam (Terestrial)</span>
+              </div>
+            </div>
+
+            <div class="planet-stats">
+              <div class="stat-box">
+                <small>Suhu Rata-rata</small>
+                <strong id="detail-temp">167°C</strong>
+              </div>
+              <div class="stat-box">
+                <small>Kala Revolusi</small>
+                <strong id="detail-rev">88 Hari</strong>
+              </div>
+              <div class="stat-box">
+                <small>Satelit Alami</small>
+                <strong id="detail-moons">0</strong>
+              </div>
+            </div>
+
+            <p id="detail-desc" class="detail-desc"></p>
+
+            <div class="fun-fact-box">
+              <strong>💡 Fakta Menarik:</strong>
+              <p id="detail-fact"></p>
+            </div>
+
+            <div class="planet-nav-controls">
+              <button id="btn-prev-planet" class="btn-secondary">⬅️ Sebelumnya</button>
+              <button id="btn-next-planet" class="btn-secondary">Berikutnya ➡️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. MENU PERMAINAN EDUKATIF ==================== -->
+      <section id="sec-permainan" class="tab-section">
+        <div class="section-header">
+          <h2>🎮 Arena Permainan Edukatif</h2>
+          <p>Pilih salah satu dari 3 misi permainan untuk menguji ketangkasan pengetahuanmu!</p>
+        </div>
+
+        <div class="game-selector">
+          <button class="game-tab-btn active" data-game="game-urut">🧩 A. Susun Urutan Planet</button>
+          <button class="game-tab-btn" data-game="game-tebak">🔍 B. Tebak Nama Planet</button>
+          <button class="game-tab-btn" data-game="game-bs">⚡ C. Benar atau Salah</button>
+        </div>
+
+        <!-- PERMAINAN A: SUSUN URUTAN PLANET -->
+        <div id="game-urut" class="game-panel active">
+          <div class="game-header-bar">
+            <h3>🧩 Misi A: Susun 8 Planet dari yang Terdekat dengan Matahari</h3>
+            <span class="score-badge">Skor Misi A: <strong id="score-game-a">0</strong></span>
+          </div>
+          <p class="game-inst">Klik planet di kotak pilihan bawah secara berurutan (1 sampai 8) atau tarik (drag &amp; drop) ke kotak urutan!</p>
+
+          <div class="slots-container" id="planet-slots"></div>
+          <div class="pool-container" id="planet-pool"></div>
+
+          <div id="feedback-game-a" class="game-feedback hidden"></div>
+          <div class="game-actions">
+            <button id="btn-check-urut" class="btn-primary">✅ Periksa Urutan</button>
+            <button id="btn-reset-urut" class="btn-secondary">🔄 Ulangi Susunan</button>
+          </div>
+        </div>
+
+        <!-- PERMAINAN B: TEBAK NAMA PLANET -->
+        <div id="game-tebak" class="game-panel">
+          <div class="game-header-bar">
+            <h3>🔍 Misi B: Tebak Nama Planet Berdasarkan Petunjuk</h3>
+            <span class="score-badge">Skor Misi B: <strong id="score-game-b">0</strong></span>
+          </div>
+
+          <div class="clue-card">
+            <span id="tebak-progress" class="step-pill">Soal 1 / 5</span>
+            <div id="tebak-visual" class="tebak-orb"></div>
+            <p id="tebak-clue" class="clue-text"></p>
+            <div id="tebak-options" class="options-grid-2"></div>
+            <div id="feedback-game-b" class="game-feedback hidden"></div>
+            <button id="btn-next-tebak" class="btn-primary hidden">Soal Berikutnya ➔</button>
+          </div>
+        </div>
+
+        <!-- PERMAINAN C: BENAR ATAU SALAH -->
+        <div id="game-bs" class="game-panel">
+          <div class="game-header-bar">
+            <h3>⚡ Misi C: Tantangan Benar atau Salah</h3>
+            <span class="score-badge">Skor Misi C: <strong id="score-game-c">0</strong></span>
+          </div>
+
+          <div class="clue-card">
+            <span id="bs-progress" class="step-pill">Pernyataan 1 / 6</span>
+            <p id="bs-statement" class="statement-text"></p>
+            <div class="bs-buttons">
+              <button id="btn-ans-true" class="btn-true">⭕ BENAR</button>
+              <button id="btn-ans-false" class="btn-false">❌ SALAH</button>
+            </div>
+            <div id="feedback-game-c" class="game-feedback hidden"></div>
+            <button id="btn-next-bs" class="btn-primary hidden">Pernyataan Berikutnya ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. MENU KUIS ==================== -->
+      <section id="sec-kuis" class="tab-section">
+        <div class="section-header">
+          <h2>📝 Kuis Evaluasi Tata Surya (10 Soal)</h2>
+          <p>Pilih satu jawaban yang paling tepat (A, B, C, atau D), lalu klik Selesai &amp; Nilai.</p>
+        </div>
+
+        <div id="quiz-container" class="quiz-list"></div>
+
+        <div class="action-footer">
+          <button id="btn-submit-quiz" class="btn-primary">🎯 Selesai &amp; Koreksi Jawaban</button>
+          <button id="btn-retake-quiz" class="btn-secondary hidden">🔄 Kerjakan Ulang Kuis</button>
+        </div>
+
+        <!-- Hasil & Pembahasan Kuis -->
+        <div id="quiz-result-box" class="quiz-summary hidden">
+          <h3>📊 Hasil Koreksi Kuis</h3>
+          <div class="quiz-metrics">
+            <div class="metric-item"><span>Nilai Akhir</span><strong id="quiz-final-score">0</strong></div>
+            <div class="metric-item"><span>Jawaban Benar</span><strong id="quiz-correct-count" class="text-green">0</strong></div>
+            <div class="metric-item"><span>Jawaban Salah</span><strong id="quiz-wrong-count" class="text-red">0</strong></div>
+          </div>
+          <p class="hint-text"> gulir ke atas pada setiap soal untuk membaca pembahasan lengkap masing-masing nomor.</p>
+          <button class="btn-primary go-tab" data-target="sec-refleksi">Lanjut Isi Refleksi Belajar 💭 ➔</button>
+        </div>
+      </section>
+
+      <!-- ==================== 7. MENU REFLEKSI ==================== -->
+      <section id="sec-refleksi" class="tab-section">
+        <div class="section-header">
+          <h2>💭 Jurnal Refleksi Astronot</h2>
+          <p>Tuliskan pengalaman dan rasa ingin tahumu setelah menjelajahi tata surya!</p>
+        </div>
+
+        <form id="reflection-form" class="reflection-card">
+          <div class="input-group">
+            <label for="ref-1">1. Apa pengetahuan baru yang kamu peroleh hari ini?</label>
+            <textarea id="ref-1" rows="3" placeholder="Tuliskan hal baru yang baru kamu ketahui tentang tata surya..." required></textarea>
+          </div>
+          <div class="input-group">
+            <label for="ref-2">2. Planet apa yang paling menarik menurutmu? Mengapa?</label>
+            <textarea id="ref-2" rows="3" placeholder="Contoh: Saturnus, karena memiliki cincin es dan batu yang indah..." required></textarea>
+          </div>
+          <div class="input-group">
+            <label for="ref-3">3. Apa hal yang masih ingin kamu ketahui tentang tata surya?</label>
+            <textarea id="ref-3" rows="3" placeholder="Tuliskan pertanyaan atau rasa penasaranmu tentang luar angkasa..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">💾 Simpan Refleksi &amp; Buka Evaluasi 🏆</button>
+        </form>
+      </section>
+
+      <!-- ==================== 8. MENU EVALUASI ==================== -->
+      <section id="sec-evaluasi" class="tab-section">
+        <div class="section-header">
+          <h2>🏆 Laporan Hasil Belajar &amp; Evaluasi Akhir</h2>
+          <p>Periksa kelengkapan datamu dan kirimkan hasil belajar ke Google Spreadsheet guru.</p>
+        </div>
+
+        <div class="eval-card">
+          <div class="eval-identity">
+            <div class="input-group">
+              <label for="eval-nama">Nama Siswa</label>
+              <input type="text" id="eval-nama" />
+            </div>
+            <div class="input-group">
+              <label for="eval-kelas">Kelas</label>
+              <input type="text" id="eval-kelas" />
+            </div>
+          </div>
+
+          <div class="eval-score-banner">
+            <div class="score-circle">
+              <span id="eval-nilai">0</span>
+              <small>NILAI KUIS</small>
+            </div>
+            <div class="eval-predikat-info">
+              <span id="eval-kategori" class="predikat-badge">Belum Mengerjakan Kuis</span>
+              <p id="eval-motivasi" class="motivasi-text">
+                Silakan kerjakan 10 soal pada menu <strong>Kuis</strong> dan isi <strong>Refleksi</strong> terlebih dahulu agar nilaimu dapat direkap.
+              </p>
+            </div>
+          </div>
+
+          <div class="eval-breakdown">
+            <div>✅ Jawaban Benar: <strong id="eval-benar">0</strong></div>
+            <div>❌ Jawaban Salah: <strong id="eval-salah">0</strong></div>
+            <div>🎮 Skor Permainan: <strong id="eval-game-total">0</strong></div>
+            <div>💭 Status Refleksi: <strong id="eval-ref-status">Belum Diisi</strong></div>
+          </div>
+
+          <div class="submit-sheet-box">
+            <button id="btn-kirim-spreadsheet" class="btn-primary btn-send">
+              📤 Kirim Hasil ke Google Spreadsheet
+            </button>
+            <p id="sync-status-text" class="sync-note">Pastikan koneksi internet aktif saat mengirim nilai.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
